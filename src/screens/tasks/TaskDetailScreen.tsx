@@ -1,9 +1,10 @@
-import React from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CalendarDays, Check, Flag } from 'lucide-react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AppDialog } from '../../components/AppDialog';
 import { CustomButton } from '../../components/CustomButton';
 import { CategoryIcon } from '../../components/CategoryIcon';
 import { Header } from '../../components/Header';
@@ -19,6 +20,7 @@ export function TaskDetailScreen({ route, navigation }: Props): React.JSX.Elemen
   const { taskId } = route.params;
   const { getTaskById, deleteTask, updateTask } = useTasks();
   const { colors } = useTheme();
+  const [showDeleteDialog, setShowDeleteDialog] = useState<boolean>(false);
   const task = getTaskById(taskId);
 
   if (!task) {
@@ -30,17 +32,13 @@ export function TaskDetailScreen({ route, navigation }: Props): React.JSX.Elemen
   }
 
   const confirmDelete = (): void => {
-    Alert.alert('Excluir tarefa', `Deseja remover "${task.title}"?`, [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Excluir',
-        style: 'destructive',
-        onPress: async () => {
-          await deleteTask(task.id);
-          navigation.goBack();
-        },
-      },
-    ]);
+    setShowDeleteDialog(true);
+  };
+
+  const handleDelete = async (): Promise<void> => {
+    await deleteTask(task.id);
+    setShowDeleteDialog(false);
+    navigation.goBack();
   };
 
   const priorityLabel =
@@ -114,6 +112,27 @@ export function TaskDetailScreen({ route, navigation }: Props): React.JSX.Elemen
         <CustomButton title="Editar tarefa" onPress={() => navigation.navigate('TaskForm', { taskId })} />
         <CustomButton title="Excluir tarefa" variant="danger" onPress={confirmDelete} />
       </ScrollView>
+      <AppDialog
+        visible={showDeleteDialog}
+        title="Excluir tarefa"
+        message={`Tem certeza que deseja remover "${task.title}"? Essa ação não poderá ser desfeita.`}
+        variant="danger"
+        onDismiss={() => setShowDeleteDialog(false)}
+        actions={[
+          {
+            label: 'Cancelar',
+            variant: 'secondary',
+            onPress: () => setShowDeleteDialog(false),
+          },
+          {
+            label: 'Excluir',
+            variant: 'danger',
+            onPress: () => {
+              void handleDelete();
+            },
+          },
+        ]}
+      />
     </SafeAreaView>
   );
 }

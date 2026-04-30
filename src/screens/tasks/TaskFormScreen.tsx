@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View, Alert, Pressable } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View, Pressable } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AppDialog } from '../../components/AppDialog';
 import { CustomButton } from '../../components/CustomButton';
 import { CategoryIcon } from '../../components/CategoryIcon';
 import { CustomInput } from '../../components/CustomInput';
@@ -28,6 +29,12 @@ const priorityLabels: Record<TaskPriority, string> = {
   alta: 'Alta',
 };
 
+type FeedbackDialog = {
+  title: string;
+  message: string;
+  variant: 'success' | 'error';
+};
+
 export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element {
   const { colors } = useTheme();
   const { createTask, updateTask, getTaskById } = useTasks();
@@ -45,6 +52,7 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [categories, setCategories] = useState<CategoryOption[]>([]);
   const [isLoadingCategories, setIsLoadingCategories] = useState<boolean>(true);
+  const [feedbackDialog, setFeedbackDialog] = useState<FeedbackDialog | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -89,12 +97,28 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
         await createTask(payload);
       }
 
-      Alert.alert('Sucesso', `Tarefa ${isEditing ? 'atualizada' : 'criada'} com sucesso.`);
-      navigation.goBack();
+      setFeedbackDialog({
+        title: 'Sucesso!',
+        message: `Tarefa ${isEditing ? 'atualizada' : 'criada'} com sucesso.`,
+        variant: 'success',
+      });
     } catch (err) {
-      Alert.alert('Erro', (err as Error).message);
+      setFeedbackDialog({
+        title: 'Não foi possível salvar',
+        message: (err as Error).message,
+        variant: 'error',
+      });
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const closeFeedbackDialog = (): void => {
+    const shouldGoBack = feedbackDialog?.variant === 'success';
+    setFeedbackDialog(null);
+
+    if (shouldGoBack) {
+      navigation.goBack();
     }
   };
 
@@ -116,16 +140,11 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
         <Header onBackPress={navigation.goBack} />
         <View style={styles.heroBlock}>
           <Text style={[styles.title, { color: colors.text }]}>{isEditing ? 'Editar tarefa' : 'Nova tarefa'}</Text>
-          {/* <Text style={[styles.subtitle, { color: colors.mutedText }]}>
-            {isEditing
-              ? 'Atualize os detalhes para manter seu fluxo organizado.'
-              : 'Preencha as informações para registrar sua próxima entrega.'}
-          </Text> */}
         </View>
 
         <View style={[styles.formSection, { backgroundColor: colors.card }]}>
           <Text style={[styles.sectionTitle, { color: colors.text }]}>Informações principais</Text>
-          <CustomInput label="Título da tarefa" value={title} onChangeText={setTitle} error={titleError}
+          <CustomInput label="Título" value={title} onChangeText={setTitle} error={titleError}
             placeholder="Ex.: Revisar checkpoint de mobile" />
           <CustomInput
             label="Descrição"
@@ -250,6 +269,20 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
           <CustomButton title={isEditing ? 'Salvar alterações' : 'Criar tarefa'} onPress={save} loading={isSaving} />
         </View>
       </ScrollView>
+      <AppDialog
+        visible={Boolean(feedbackDialog)}
+        title={feedbackDialog?.title ?? ''}
+        message={feedbackDialog?.message ?? ''}
+        variant={feedbackDialog?.variant}
+        onDismiss={closeFeedbackDialog}
+        actions={[
+          {
+            label: feedbackDialog?.variant === 'success' ? 'Perfeito' : 'Entendi',
+            variant: feedbackDialog?.variant === 'success' ? 'primary' : 'secondary',
+            onPress: closeFeedbackDialog,
+          },
+        ]}
+      />
     </SafeAreaView>
   );
 }

@@ -1,13 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { ClipboardList } from 'lucide-react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AppDialog } from '../../components/AppDialog';
 import { CustomButton } from '../../components/CustomButton';
 import { EmptyState } from '../../components/EmptyState';
 import { FilterBar, TaskFilter } from '../../components/FilterBar';
-import { Header } from '../../components/Header';
 import { TaskCard } from '../../components/TaskCard';
 import { useTasks } from '../../hooks/useTasks';
 import { useTheme } from '../../hooks/useTheme';
@@ -20,6 +20,7 @@ export function TaskListScreen({ navigation }: Props): React.JSX.Element {
   const { tasks, deleteTask, reloadTasks, isLoadingTasks, taskError } = useTasks();
   const { colors } = useTheme();
   const [filter, setFilter] = useState<TaskFilter>('todas');
+  const [taskPendingDelete, setTaskPendingDelete] = useState<Task | null>(null);
 
   const filteredTasks = useMemo(() => {
     if (filter === 'pendente') {
@@ -45,16 +46,16 @@ export function TaskListScreen({ navigation }: Props): React.JSX.Element {
     filter === 'todas' ? 'Todas as tarefas' : filter === 'pendente' ? 'Pendentes' : 'Concluídas';
 
   const confirmDelete = (task: Task): void => {
-    Alert.alert('Confirmar exclusão', `Deseja excluir a tarefa "${task.title}"?`, [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Excluir',
-        style: 'destructive',
-        onPress: async () => {
-          await deleteTask(task.id);
-        },
-      },
-    ]);
+    setTaskPendingDelete(task);
+  };
+
+  const handleDelete = async (): Promise<void> => {
+    if (!taskPendingDelete) {
+      return;
+    }
+
+    await deleteTask(taskPendingDelete.id);
+    setTaskPendingDelete(null);
   };
 
   return (
@@ -66,11 +67,6 @@ export function TaskListScreen({ navigation }: Props): React.JSX.Element {
             <ClipboardList color={colors.primary} size={18} />
             <Text style={[styles.sectionTitle, { color: colors.text }]}>Minhas tarefas</Text>
           </View>
-          <Text style={[styles.sectionSubtitle, { color: colors.mutedText }]}>
-            {summary.pending > 0
-              ? `Você tem ${summary.pending} tarefa${summary.pending > 1 ? 's' : ''} ativa${summary.pending > 1 ? 's' : ''} agora.`
-              : 'Tudo em dia, nenhuma tarefa pendente no momento.'}
-          </Text>
           <View style={styles.summaryRow}>
             <View style={[styles.summaryPill, { backgroundColor: colors.elevated }]}>
               <Text style={[styles.summaryLabel, { color: colors.mutedText }]}>Total</Text>
@@ -138,6 +134,27 @@ export function TaskListScreen({ navigation }: Props): React.JSX.Element {
           }
         />
       </View>
+      <AppDialog
+        visible={Boolean(taskPendingDelete)}
+        title="Confirmar exclusão"
+        message={`A tarefa "${taskPendingDelete?.title ?? ''}" será removida permanentemente.`}
+        variant="danger"
+        onDismiss={() => setTaskPendingDelete(null)}
+        actions={[
+          {
+            label: 'Cancelar',
+            variant: 'secondary',
+            onPress: () => setTaskPendingDelete(null),
+          },
+          {
+            label: 'Excluir',
+            variant: 'danger',
+            onPress: () => {
+              void handleDelete();
+            },
+          },
+        ]}
+      />
     </SafeAreaView>
   );
 }
