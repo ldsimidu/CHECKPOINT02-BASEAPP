@@ -18,8 +18,8 @@ export function StatusBadge({ status }: StatusBadgeProps): React.JSX.Element {
   const { colors } = useTheme();
 
   const background =
-    status === 'pendente' ? `${colors.warning}22` : status === 'em_andamento' ? `${colors.primary}22` : `${colors.success}22`;
-  const textColor = status === 'pendente' ? colors.warning : status === 'em_andamento' ? colors.primary : colors.success;
+    status === 'pendente' ? '#222327' : status === 'em_andamento' ? '#2E2F35' : '#20242B';
+  const textColor = status === 'pendente' ? '#F1CF65' : status === 'em_andamento' ? '#FFFFFF' : '#BDE09B';
 
   return (
     <View style={[styles.badge, { backgroundColor: background }]}>

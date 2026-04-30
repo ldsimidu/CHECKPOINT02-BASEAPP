@@ -22,7 +22,7 @@ export function EmptyState({ title, description }: EmptyStateProps): React.JSX.E
 const styles = StyleSheet.create({
   container: {
     borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 20,
     padding: 20,
     alignItems: 'center',
     gap: 8,

@@ -6,10 +6,13 @@ type ThemeMode = 'light' | 'dark';
 interface AppColors {
   background: string;
   card: string;
+  elevated: string;
+  soft: string;
   text: string;
   mutedText: string;
   border: string;
   primary: string;
+  primaryText: string;
   danger: string;
   success: string;
   warning: string;
@@ -26,27 +29,33 @@ interface ThemeContextValue {
 const THEME_KEY = '@taskflow/theme_mode';
 
 const lightColors: AppColors = {
-  background: '#F8FAFC',
+  background: '#EFEFEA',
   card: '#FFFFFF',
-  text: '#0F172A',
-  mutedText: '#64748B',
-  border: '#E2E8F0',
-  primary: '#2563EB',
-  danger: '#DC2626',
-  success: '#16A34A',
-  warning: '#D97706',
+  elevated: '#F7F7F5',
+  soft: '#ECECE8',
+  text: '#111111',
+  mutedText: '#505050',
+  border: '#D7D7D2',
+  primary: '#F1CF65',
+  primaryText: '#181818',
+  danger: '#E95C57',
+  success: '#CFE07F',
+  warning: '#F1CF65',
 };
 
 const darkColors: AppColors = {
-  background: '#0B1220',
-  card: '#1E293B',
-  text: '#E2E8F0',
-  mutedText: '#94A3B8',
-  border: '#334155',
-  primary: '#60A5FA',
-  danger: '#F87171',
-  success: '#4ADE80',
-  warning: '#FBBF24',
+  background: '#2F302D',
+  card: '#1F1F23',
+  elevated: '#2B2C30',
+  soft: '#3A3A40',
+  text: '#F7F7F7',
+  mutedText: '#B2B2B4',
+  border: '#3B3C43',
+  primary: '#F1CF65',
+  primaryText: '#181818',
+  danger: '#F06A65',
+  success: '#C7DA7A',
+  warning: '#F1CF65',
 };
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);

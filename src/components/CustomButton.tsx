@@ -24,9 +24,10 @@ export function CustomButton({
   const isDisabled = disabled || loading;
 
   const background =
-    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : colors.card;
+    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : colors.elevated;
 
-  const textColor = variant === 'secondary' ? colors.text : '#FFFFFF';
+  const textColor =
+    variant === 'primary' ? colors.primaryText : variant === 'secondary' ? colors.text : '#0B0B0B';
 
   return (
     <Pressable
@@ -34,7 +35,7 @@ export function CustomButton({
         styles.button,
         {
           backgroundColor: isDisabled ? colors.border : background,
-          borderColor: variant === 'secondary' ? colors.border : background,
+          borderColor: variant === 'secondary' ? colors.soft : background,
         },
       ]}
       onPress={onPress}
@@ -48,14 +49,14 @@ export function CustomButton({
 const styles = StyleSheet.create({
   button: {
     borderWidth: 1,
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
+    borderRadius: 999,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
     alignItems: 'center',
     justifyContent: 'center',
   },
   text: {
-    fontWeight: '700',
-    fontSize: 15,
+    fontWeight: '800',
+    fontSize: 16,
   },
 });

@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Header } from '../../components/Header';
 import { useAuth } from '../../hooks/useAuth';
@@ -50,79 +51,83 @@ export function SettingsScreen(): React.JSX.Element {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Header />
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]} edges={['top', 'bottom']}>
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <Header />
 
-      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.card }]}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Perfil</Text>
-        <Text style={{ color: colors.text }}>Nome: {displayName}</Text>
-        <Text style={{ color: colors.text }}>Username: {user?.username}</Text>
-        <Text style={{ color: colors.text }}>Perfil: {user?.role}</Text>
-      </View>
-
-      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.card }]}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Tema</Text>
-        <View style={styles.row}>
-          <Pressable
-            style={[
-              styles.option,
-              {
-                borderColor: colors.border,
-                backgroundColor: mode === 'light' ? colors.primary : colors.card,
-              },
-            ]}
-            onPress={() => setMode('light')}
-          >
-            <Text style={{ color: mode === 'light' ? '#FFFFFF' : colors.text, fontWeight: '700' }}>Light</Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.option,
-              {
-                borderColor: colors.border,
-                backgroundColor: mode === 'dark' ? colors.primary : colors.card,
-              },
-            ]}
-            onPress={() => setMode('dark')}
-          >
-            <Text style={{ color: mode === 'dark' ? '#FFFFFF' : colors.text, fontWeight: '700' }}>Dark</Text>
-          </Pressable>
+        <View style={[styles.card, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Perfil</Text>
+          <Text style={{ color: colors.text }}>Nome: {displayName}</Text>
+          <Text style={{ color: colors.text }}>Username: {user?.username}</Text>
+          <Text style={{ color: colors.text }}>Perfil: {user?.role}</Text>
         </View>
-      </View>
 
-      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.card }]}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Tratamento</Text>
-        <View style={styles.row}>
-          {treatments.map((option) => (
+        <View style={[styles.card, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Tema</Text>
+          <View style={styles.row}>
             <Pressable
-              key={option}
               style={[
                 styles.option,
                 {
                   borderColor: colors.border,
-                  backgroundColor: option === treatment ? colors.primary : colors.card,
+                  backgroundColor: mode === 'light' ? colors.primary : colors.elevated,
                 },
               ]}
-              onPress={() => selectTreatment(option)}
+              onPress={() => setMode('light')}
             >
-              <Text style={{ color: option === treatment ? '#FFFFFF' : colors.text, fontWeight: '700' }}>{option}</Text>
+              <Text style={{ color: mode === 'light' ? colors.primaryText : colors.text, fontWeight: '700' }}>Light</Text>
             </Pressable>
-          ))}
+            <Pressable
+              style={[
+                styles.option,
+                {
+                  borderColor: colors.border,
+                  backgroundColor: mode === 'dark' ? colors.primary : colors.elevated,
+                },
+              ]}
+              onPress={() => setMode('dark')}
+            >
+              <Text style={{ color: mode === 'dark' ? colors.primaryText : colors.text, fontWeight: '700' }}>Dark</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        <View style={[styles.card, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Tratamento</Text>
+          <View style={styles.row}>
+            {treatments.map((option) => (
+              <Pressable
+                key={option}
+                style={[
+                  styles.option,
+                  {
+                    borderColor: colors.border,
+                    backgroundColor: option === treatment ? colors.primary : colors.elevated,
+                  },
+                ]}
+                onPress={() => selectTreatment(option)}
+              >
+                <Text style={{ color: option === treatment ? colors.primaryText : colors.text, fontWeight: '700' }}>{option}</Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     padding: 16,
     gap: 12,
   },
   card: {
-    borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 22,
     padding: 14,
     gap: 8,
   },
@@ -138,7 +143,7 @@ const styles = StyleSheet.create({
   option: {
     borderWidth: 1,
     borderRadius: 999,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 8,
   },
 });

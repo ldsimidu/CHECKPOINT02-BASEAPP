@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CustomButton } from '../../components/CustomButton';
 import { EmptyState } from '../../components/EmptyState';
@@ -43,49 +44,59 @@ export function TaskListScreen({ navigation }: Props): React.JSX.Element {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Header />
-      <CustomButton title="Nova tarefa" onPress={() => navigation.navigate('TaskForm')} />
-      <FilterBar activeFilter={filter} onChangeFilter={setFilter} />
-      {taskError ? <Text style={{ color: colors.danger }}>{taskError}</Text> : null}
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]} edges={['top']}>
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <Header />
+        <View style={styles.actionsRow}>
+          <CustomButton title="+ Create New Task" onPress={() => navigation.navigate('TaskForm')} />
+        </View>
+        <FilterBar activeFilter={filter} onChangeFilter={setFilter} />
+        {taskError ? <Text style={{ color: colors.danger }}>{taskError}</Text> : null}
 
-      <FlatList
-        data={filteredTasks}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.listContent}
-        refreshControl={
-          <RefreshControl
-            refreshing={isLoadingTasks}
-            onRefresh={reloadTasks}
-            tintColor={colors.primary}
-          />
-        }
-        renderItem={({ item }) => (
-          <TaskCard
-            task={item}
-            onPress={() => navigation.navigate('TaskDetail', { taskId: item.id })}
-            onDelete={() => confirmDelete(item)}
-          />
-        )}
-        ListEmptyComponent={
-          <EmptyState
-            title="Nenhuma tarefa por aqui"
-            description="Cadastre uma tarefa para começar seu fluxo de produtividade."
-          />
-        }
-      />
-    </View>
+        <FlatList
+          data={filteredTasks}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.listContent}
+          refreshControl={
+            <RefreshControl
+              refreshing={isLoadingTasks}
+              onRefresh={reloadTasks}
+              tintColor={colors.primary}
+            />
+          }
+          renderItem={({ item }) => (
+            <TaskCard
+              task={item}
+              onPress={() => navigation.navigate('TaskDetail', { taskId: item.id })}
+              onDelete={() => confirmDelete(item)}
+            />
+          )}
+          ListEmptyComponent={
+            <EmptyState
+              title="Nenhuma tarefa por aqui"
+              description="Cadastre uma tarefa para começar seu fluxo de produtividade."
+            />
+          }
+        />
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     padding: 16,
     gap: 12,
   },
+  actionsRow: {
+    alignItems: 'flex-start',
+  },
   listContent: {
-    paddingBottom: 24,
+    paddingBottom: 110,
     gap: 10,
   },
 });

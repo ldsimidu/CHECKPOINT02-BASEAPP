@@ -21,7 +21,7 @@ export function CustomInput({ label, error, ...inputProps }: CustomInputProps): 
           {
             borderColor: error ? colors.danger : colors.border,
             color: colors.text,
-            backgroundColor: colors.card,
+            backgroundColor: colors.elevated,
           },
         ]}
         {...inputProps}
@@ -37,13 +37,13 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   input: {
     borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     fontSize: 15,
   },
   error: {

@@ -13,8 +13,18 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.Element {
-  const { colors } = useTheme();
+  const { colors, mode } = useTheme();
   const isImage = task.categoryIcon.startsWith('http');
+  const cardColor =
+    task.status === 'concluida'
+      ? '#F06A65'
+      : task.priority === 'alta'
+        ? '#F1CF65'
+        : task.priority === 'media'
+          ? '#C7DA7A'
+          : mode === 'dark'
+            ? '#D8D8D1'
+            : '#E9E9E3';
 
   return (
     <Pressable
@@ -22,21 +32,20 @@ export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.
       style={({ pressed }) => [
         styles.card,
         {
-          borderColor: colors.border,
-          backgroundColor: colors.card,
-          opacity: pressed ? 0.9 : 1,
+          backgroundColor: cardColor,
+          opacity: pressed ? 0.92 : 1,
         },
       ]}
     >
       <View style={styles.topRow}>
         <StatusBadge status={task.status} />
-        <Pressable onPress={onDelete}>
-          <Text style={[styles.delete, { color: colors.danger }]}>Excluir</Text>
+        <Pressable onPress={onDelete} style={styles.actionButton}>
+          <Text style={[styles.delete, { color: '#FFFFFF' }]}>×</Text>
         </Pressable>
       </View>
 
-      <Text style={[styles.title, { color: colors.text }]}>{task.title}</Text>
-      <Text style={[styles.description, { color: colors.mutedText }]} numberOfLines={2}>
+      <Text style={[styles.title, { color: '#111111' }]}>{task.title}</Text>
+      <Text style={[styles.description, { color: '#353535' }]} numberOfLines={2}>
         {task.description || 'Sem descrição'}
       </Text>
 
@@ -47,22 +56,23 @@ export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.
           ) : (
             <Text style={styles.iconEmoji}>{task.categoryIcon}</Text>
           )}
-          <Text style={[styles.infoText, { color: colors.text }]}>{task.category}</Text>
+          <Text style={[styles.infoText, { color: '#111111' }]}>{task.category}</Text>
         </View>
-        <Text style={[styles.infoText, { color: colors.text }]}>Prioridade: {task.priority}</Text>
+        <Text style={[styles.infoText, { color: '#111111' }]}>Prioridade: {task.priority}</Text>
       </View>
 
-      <Text style={[styles.dateText, { color: colors.mutedText }]}>Criada: {formatDate(task.createdAt)}</Text>
-      <Text style={[styles.dateText, { color: colors.mutedText }]}>Atualizada: {formatDate(task.updatedAt)}</Text>
+      <View style={[styles.footerPill, { backgroundColor: colors.card }]}>
+        <Text style={[styles.dateText, { color: '#1D1D1D' }]}>Criada: {formatDate(task.createdAt)}</Text>
+        <Text style={[styles.dateText, { color: '#1D1D1D' }]}>Atualizada: {formatDate(task.updatedAt)}</Text>
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 12,
+    borderRadius: 24,
+    padding: 16,
     gap: 8,
   },
   topRow: {
@@ -71,19 +81,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   delete: {
-    fontSize: 12,
-    fontWeight: '700',
+    fontSize: 24,
+    fontWeight: '600',
+    lineHeight: 24,
   },
   title: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 20,
+    fontWeight: '800',
+    lineHeight: 24,
   },
   description: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 20,
   },
   infoRow: {
-    gap: 6,
+    gap: 10,
   },
   categoryRow: {
     flexDirection: 'row',
@@ -99,10 +111,25 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   infoText: {
-    fontSize: 13,
-    fontWeight: '500',
+    fontSize: 14,
+    fontWeight: '600',
   },
   dateText: {
     fontSize: 12,
+    fontWeight: '600',
+  },
+  footerPill: {
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    marginTop: 6,
+  },
+  actionButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#1D1D1F',
   },
 });

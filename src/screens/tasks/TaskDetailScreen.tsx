@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CustomButton } from '../../components/CustomButton';
 import { Header } from '../../components/Header';
@@ -20,9 +21,9 @@ export function TaskDetailScreen({ route, navigation }: Props): React.JSX.Elemen
 
   if (!task) {
     return (
-      <View style={[styles.notFound, { backgroundColor: colors.background }]}>
+      <SafeAreaView style={[styles.notFound, { backgroundColor: colors.background }]} edges={['top', 'bottom']}>
         <Text style={{ color: colors.text }}>Tarefa não encontrada.</Text>
-      </View>
+      </SafeAreaView>
     );
   }
 
@@ -41,34 +42,39 @@ export function TaskDetailScreen({ route, navigation }: Props): React.JSX.Elemen
   };
 
   return (
-    <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
-      <Header />
-      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.card }]}>
-        <Text style={[styles.title, { color: colors.text }]}>{task.title}</Text>
-        <StatusBadge status={task.status} />
-        <Text style={[styles.text, { color: colors.text }]}>{task.description || 'Sem descrição.'}</Text>
-        <Text style={[styles.text, { color: colors.text }]}>
-          Categoria: {task.categoryIcon} {task.category}
-        </Text>
-        <Text style={[styles.text, { color: colors.text }]}>Prioridade: {task.priority}</Text>
-        <Text style={[styles.meta, { color: colors.mutedText }]}>Criada em: {formatDate(task.createdAt)}</Text>
-        <Text style={[styles.meta, { color: colors.mutedText }]}>Atualizada em: {formatDate(task.updatedAt)}</Text>
-      </View>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]} edges={['top', 'bottom']}>
+      <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
+        <Header />
+        <View style={[styles.card, { backgroundColor: '#C7DA7A' }]}>
+          <Text style={[styles.title, { color: '#111111' }]}>{task.title}</Text>
+          <StatusBadge status={task.status} />
+          <Text style={[styles.text, { color: '#1B1B1B' }]}>{task.description || 'Sem descrição.'}</Text>
+          <Text style={[styles.text, { color: '#1B1B1B' }]}>
+            Categoria: {task.categoryIcon} {task.category}
+          </Text>
+          <Text style={[styles.text, { color: '#1B1B1B' }]}>Prioridade: {task.priority}</Text>
+          <Text style={[styles.meta, { color: '#383838' }]}>Criada em: {formatDate(task.createdAt)}</Text>
+          <Text style={[styles.meta, { color: '#383838' }]}>Atualizada em: {formatDate(task.updatedAt)}</Text>
+        </View>
 
-      <CustomButton title="Editar tarefa" onPress={() => navigation.navigate('TaskForm', { taskId })} />
-      <CustomButton title="Excluir tarefa" variant="danger" onPress={confirmDelete} />
-    </ScrollView>
+        <CustomButton title="Editar tarefa" onPress={() => navigation.navigate('TaskForm', { taskId })} />
+        <CustomButton title="Excluir tarefa" variant="danger" onPress={confirmDelete} />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   container: {
     padding: 16,
     gap: 12,
+    paddingBottom: 110,
   },
   card: {
-    borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 24,
     padding: 14,
     gap: 8,
   },

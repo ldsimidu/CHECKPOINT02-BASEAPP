@@ -30,12 +30,12 @@ export function FilterBar({ activeFilter, onChangeFilter }: FilterBarProps): Rea
             style={[
               styles.chip,
               {
-                borderColor: colors.border,
-                backgroundColor: isActive ? colors.primary : colors.card,
+                borderColor: isActive ? colors.primary : colors.border,
+                backgroundColor: isActive ? colors.primary : colors.elevated,
               },
             ]}
           >
-            <Text style={[styles.chipText, { color: isActive ? '#FFFFFF' : colors.text }]}>{option.label}</Text>
+            <Text style={[styles.chipText, { color: isActive ? colors.primaryText : colors.text }]}>{option.label}</Text>
           </Pressable>
         );
       })}
@@ -52,11 +52,11 @@ const styles = StyleSheet.create({
   chip: {
     borderWidth: 1,
     borderRadius: 999,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
   },
   chipText: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 12,
+    fontWeight: '700',
   },
 });
