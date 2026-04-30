@@ -38,21 +38,6 @@ export function HomeScreen(): React.JSX.Element {
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]} edges={['top']}>
       <ScrollView style={[styles.container, { backgroundColor: colors.background }]} contentContainerStyle={styles.content}>
         <Header />
-        <View style={styles.topMetaRow}>
-          {['06 Apr', '07 Apr', '08 Apr Today', '09 Apr'].map((item, index) => (
-            <View
-              key={item}
-              style={[
-                styles.dateChip,
-                {
-                  backgroundColor: index === 2 ? colors.primary : colors.elevated,
-                },
-              ]}
-            >
-              <Text style={{ color: index === 2 ? colors.primaryText : colors.text, fontWeight: '700', fontSize: 12 }}>{item}</Text>
-            </View>
-          ))}
-        </View>
 
         <View style={[styles.heroCard, { backgroundColor: colors.card }]}>
           <Text style={[styles.welcome, { color: colors.text }]}>Olá, {user?.name}!</Text>
@@ -100,16 +85,6 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 12,
     paddingBottom: 110,
-  },
-  topMetaRow: {
-    flexDirection: 'row',
-    gap: 8,
-    flexWrap: 'wrap',
-  },
-  dateChip: {
-    borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
   },
   heroCard: {
     borderRadius: 26,

@@ -16,16 +16,6 @@ interface TaskCardProps {
 
 export function TaskCard({ task, onPress, onDelete, compact = false }: TaskCardProps): React.JSX.Element {
   const { colors } = useTheme();
-  const hasHighlight = task.status === 'concluida' || task.priority === 'alta' || task.priority === 'media';
-  const accentColor =
-    task.status === 'concluida'
-      ? colors.success
-      : task.priority === 'alta'
-        ? colors.warning
-        : task.priority === 'media'
-          ? colors.primary
-          : colors.soft;
-
   return (
     <Pressable
       onPress={onPress}
@@ -65,11 +55,6 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'stretch',
-  },
-  accent: {
-    width: 8,
-    borderTopLeftRadius: 24,
-    borderBottomLeftRadius: 24,
   },
   content: {
     flex: 1,
