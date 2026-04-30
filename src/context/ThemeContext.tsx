@@ -40,7 +40,7 @@ const lightColors: AppColors = {
   primaryText: '#181818',
   danger: '#E95C57',
   success: '#CFE07F',
-  warning: '#F1CF65',
+  warning: '#F0BD63',
 };
 
 const darkColors: AppColors = {
@@ -55,7 +55,7 @@ const darkColors: AppColors = {
   primaryText: '#181818',
   danger: '#F06A65',
   success: '#C7DA7A',
-  warning: '#F1CF65',
+  warning: '#E7B25D',
 };
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);

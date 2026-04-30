@@ -16,6 +16,16 @@ type Props = NativeStackScreenProps<TaskStackParamList, 'TaskForm'>;
 
 const priorities: TaskPriority[] = ['baixa', 'media', 'alta'];
 const statuses: TaskStatus[] = ['pendente', 'em_andamento', 'concluida'];
+const statusLabels: Record<TaskStatus, string> = {
+  pendente: 'Pendente',
+  em_andamento: 'Em andamento',
+  concluida: 'Concluída',
+};
+const priorityLabels: Record<TaskPriority, string> = {
+  baixa: 'Baixa',
+  media: 'Média',
+  alta: 'Alta',
+};
 
 export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element {
   const { colors } = useTheme();
@@ -97,57 +107,76 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]} edges={['top', 'bottom']}>
-      <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
+      <ScrollView
+        style={{ backgroundColor: colors.background }}
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+      >
         <Header />
-        <View style={styles.formCard}>
-          <Text style={styles.title}>{isEditing ? 'Hey, Edit task' : 'Hey, Create new task'}</Text>
+        <View style={styles.heroBlock}>
+          <Text style={[styles.title, { color: colors.text }]}>{isEditing ? 'Editar tarefa' : 'Nova tarefa'}</Text>
+          <Text style={[styles.subtitle, { color: colors.mutedText }]}>
+            {isEditing
+              ? 'Atualize os detalhes para manter seu fluxo organizado.'
+              : 'Preencha as informações para registrar sua próxima entrega.'}
+          </Text>
+        </View>
 
-          <CustomInput label="Task Title" value={title} onChangeText={setTitle} error={titleError} placeholder="Digite um título" />
+        <View style={[styles.formSection, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Informações principais</Text>
+          <CustomInput label="Título da tarefa" value={title} onChangeText={setTitle} error={titleError} placeholder="Ex.: Revisar checkpoint de mobile" />
           <CustomInput
-            label="Task Details"
+            label="Descrição"
             value={description}
             onChangeText={setDescription}
             multiline
             numberOfLines={4}
-            placeholder="Detalhes da tarefa"
+            placeholder="Detalhes importantes, entregáveis ou observações"
+            textAlignVertical="top"
           />
-          <CustomInput label="Categoria (texto)" value={category} onChangeText={setCategory} />
+        </View>
 
-          <View style={styles.block}>
-            <Text style={styles.blockTitle}>Category</Text>
-            {isLoadingCategories ? (
-              <ActivityIndicator color="#1F1F23" />
-            ) : (
-              <View style={styles.optionsWrap}>
-                {categories.map((item) => {
-                  const selected = category === item.name;
-                  return (
-                    <Pressable
-                      key={item.name}
-                      onPress={() => {
-                        setCategory(item.name);
-                        setCategoryIcon(item.icon);
-                      }}
-                      style={[
-                        styles.chip,
-                        {
-                          borderColor: '#C24C49',
-                          backgroundColor: selected ? '#1F1F23' : '#EE6F6A',
-                        },
-                      ]}
-                    >
-                      <Text style={{ color: selected ? '#FFFFFF' : '#111111', fontWeight: '700' }}>
-                        {item.icon} {item.name}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            )}
-          </View>
+        <View style={[styles.formSection, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Categoria</Text>
+          <Text style={[styles.sectionHint, { color: colors.mutedText }]}>Selecione uma categoria rápida ou personalize abaixo.</Text>
+          {isLoadingCategories ? (
+            <View style={[styles.loadingRow, { backgroundColor: colors.elevated }]}>
+              <ActivityIndicator color={colors.primary} />
+              <Text style={[styles.loadingText, { color: colors.mutedText }]}>Carregando categorias</Text>
+            </View>
+          ) : (
+            <View style={styles.optionsWrap}>
+              {categories.map((item) => {
+                const selected = category === item.name;
+                return (
+                  <Pressable
+                    key={item.name}
+                    onPress={() => {
+                      setCategory(item.name);
+                      setCategoryIcon(item.icon);
+                    }}
+                    style={[
+                      styles.chip,
+                      {
+                        borderColor: selected ? colors.primary : colors.border,
+                        backgroundColor: selected ? colors.primary : colors.elevated,
+                      },
+                    ]}
+                  >
+                    <Text style={{ color: selected ? colors.primaryText : colors.text, fontWeight: '700' }}>
+                      {item.icon} {item.name}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          )}
+          <CustomInput label="Categoria personalizada" value={category} onChangeText={setCategory} placeholder="Ex.: Faculdade, Trabalho, Casa" />
+        </View>
 
+        <View style={[styles.formSection, { backgroundColor: colors.card }]}>
           <View style={styles.block}>
-            <Text style={styles.blockTitle}>Status</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Status</Text>
             <View style={styles.optionsWrap}>
               {statuses.map((item) => (
                 <Pressable
@@ -156,19 +185,21 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
                   style={[
                     styles.chip,
                     {
-                      borderColor: '#C24C49',
-                      backgroundColor: status === item ? '#1F1F23' : '#EE6F6A',
+                      borderColor: status === item ? colors.primary : colors.border,
+                      backgroundColor: status === item ? colors.primary : colors.elevated,
                     },
                   ]}
                 >
-                  <Text style={{ color: status === item ? '#FFFFFF' : '#111111', fontWeight: '700' }}>{item}</Text>
+                  <Text style={{ color: status === item ? colors.primaryText : colors.text, fontWeight: '700' }}>
+                    {statusLabels[item]}
+                  </Text>
                 </Pressable>
               ))}
             </View>
           </View>
 
           <View style={styles.block}>
-            <Text style={styles.blockTitle}>Priority</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Prioridade</Text>
             <View style={styles.optionsWrap}>
               {priorities.map((item) => (
                 <Pressable
@@ -177,18 +208,35 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
                   style={[
                     styles.chip,
                     {
-                      borderColor: '#C24C49',
-                      backgroundColor: priority === item ? '#1F1F23' : '#EE6F6A',
+                      borderColor: priority === item ? colors.primary : colors.border,
+                      backgroundColor: priority === item ? colors.primary : colors.elevated,
                     },
                   ]}
                 >
-                  <Text style={{ color: priority === item ? '#FFFFFF' : '#111111', fontWeight: '700' }}>{item}</Text>
+                  <Text style={{ color: priority === item ? colors.primaryText : colors.text, fontWeight: '700' }}>
+                    {priorityLabels[item]}
+                  </Text>
                 </Pressable>
               ))}
             </View>
           </View>
+        </View>
 
-          <CustomButton title={isEditing ? 'Save task' : 'Create task'} onPress={save} loading={isSaving} variant="secondary" />
+        <View style={[styles.summaryCard, { backgroundColor: colors.elevated, borderColor: colors.border }]}>
+          <Text style={[styles.summaryTitle, { color: colors.mutedText }]}>Resumo</Text>
+          <Text style={[styles.summaryHeadline, { color: colors.text }]} numberOfLines={2}>
+            {title || 'Título vazio'}
+          </Text>
+          <Text style={[styles.summaryDescription, { color: colors.mutedText }]} numberOfLines={3}>
+            {description || 'Nenhuma descrição fornecida.'}
+          </Text>
+          <Text style={[styles.summaryMeta, { color: colors.mutedText }]}> 
+            {categoryIcon} {category} • {statusLabels[status]} • Prioridade {priorityLabels[priority].toLowerCase()}
+          </Text>
+        </View>
+
+        <View style={styles.footerAction}>
+          <CustomButton title={isEditing ? 'Salvar alterações' : 'Criar tarefa'} onPress={save} loading={isSaving} />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -200,28 +248,52 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: {
-    padding: 16,
-    gap: 12,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    gap: 14,
     paddingBottom: 110,
   },
-  formCard: {
-    borderRadius: 28,
-    padding: 16,
-    gap: 12,
-    backgroundColor: '#F06A65',
+  heroBlock: {
+    gap: 6,
+    paddingHorizontal: 4,
   },
   title: {
-    fontSize: 34,
+    fontSize: 32,
     fontWeight: '800',
-    color: '#101010',
+  },
+  subtitle: {
+    fontSize: 14,
+    lineHeight: 20,
+    maxWidth: 320,
+  },
+  formSection: {
+    borderRadius: 24,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+    gap: 12,
+  },
+  sectionTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  sectionHint: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  loadingRow: {
+    borderRadius: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  loadingText: {
+    fontSize: 13,
+    fontWeight: '600',
   },
   block: {
     gap: 8,
-  },
-  blockTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#111111',
   },
   optionsWrap: {
     flexDirection: 'row',
@@ -231,8 +303,37 @@ const styles = StyleSheet.create({
   chip: {
     borderWidth: 1,
     borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  summaryCard: {
+    borderRadius: 20,
+    borderWidth: 1,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    gap: 6,
+  },
+  summaryTitle: {
+    fontSize: 12,
+    letterSpacing: 0.4,
+    fontWeight: '800',
+  },
+  summaryHeadline: {
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: '800',
+  },
+  summaryDescription: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  summaryMeta: {
+    fontSize: 12,
+    lineHeight: 17,
+    fontWeight: '600',
+  },
+  footerAction: {
+    paddingTop: 4,
   },
   notFound: {
     flex: 1,

@@ -27,7 +27,7 @@ export function CustomButton({
     variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : colors.elevated;
 
   const textColor =
-    variant === 'primary' ? colors.primaryText : variant === 'secondary' ? colors.text : '#0B0B0B';
+    variant === 'primary' ? colors.primaryText : variant === 'secondary' ? colors.text : colors.primaryText;
 
   return (
     <Pressable

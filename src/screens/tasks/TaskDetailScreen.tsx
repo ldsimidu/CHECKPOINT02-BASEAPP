@@ -45,16 +45,16 @@ export function TaskDetailScreen({ route, navigation }: Props): React.JSX.Elemen
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]} edges={['top', 'bottom']}>
       <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
         <Header />
-        <View style={[styles.card, { backgroundColor: '#C7DA7A' }]}>
-          <Text style={[styles.title, { color: '#111111' }]}>{task.title}</Text>
+        <View style={[styles.card, { backgroundColor: colors.success }]}>
+          <Text style={[styles.title, { color: colors.primaryText }]}>{task.title}</Text>
           <StatusBadge status={task.status} />
-          <Text style={[styles.text, { color: '#1B1B1B' }]}>{task.description || 'Sem descrição.'}</Text>
-          <Text style={[styles.text, { color: '#1B1B1B' }]}>
+          <Text style={[styles.text, { color: colors.primaryText }]}>{task.description || 'Sem descrição.'}</Text>
+          <Text style={[styles.text, { color: colors.primaryText }]}>
             Categoria: {task.categoryIcon} {task.category}
           </Text>
-          <Text style={[styles.text, { color: '#1B1B1B' }]}>Prioridade: {task.priority}</Text>
-          <Text style={[styles.meta, { color: '#383838' }]}>Criada em: {formatDate(task.createdAt)}</Text>
-          <Text style={[styles.meta, { color: '#383838' }]}>Atualizada em: {formatDate(task.updatedAt)}</Text>
+          <Text style={[styles.text, { color: colors.primaryText }]}>Prioridade: {task.priority}</Text>
+          <Text style={[styles.meta, { color: colors.primaryText }]}>Criada em: {formatDate(task.createdAt)}</Text>
+          <Text style={[styles.meta, { color: colors.primaryText }]}>Atualizada em: {formatDate(task.updatedAt)}</Text>
         </View>
 
         <CustomButton title="Editar tarefa" onPress={() => navigation.navigate('TaskForm', { taskId })} />

@@ -48,7 +48,7 @@ export function TaskListScreen({ navigation }: Props): React.JSX.Element {
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <Header />
         <View style={styles.actionsRow}>
-          <CustomButton title="+ Create New Task" onPress={() => navigation.navigate('TaskForm')} />
+          <CustomButton title="+ Criar nova tarefa" onPress={() => navigation.navigate('TaskForm')} />
         </View>
         <FilterBar activeFilter={filter} onChangeFilter={setFilter} />
         {taskError ? <Text style={{ color: colors.danger }}>{taskError}</Text> : null}

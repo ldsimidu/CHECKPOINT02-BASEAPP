@@ -13,18 +13,25 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.Element {
-  const { colors, mode } = useTheme();
+  const { colors } = useTheme();
   const isImage = task.categoryIcon.startsWith('http');
+  const hasHighlight =
+    task.status === 'concluida'
+      ? true
+      : task.priority === 'alta'
+        ? true
+        : task.priority === 'media'
+          ? true
+          : false;
   const cardColor =
     task.status === 'concluida'
-      ? '#F06A65'
+      ? colors.danger
       : task.priority === 'alta'
-        ? '#F1CF65'
+        ? colors.warning
         : task.priority === 'media'
-          ? '#C7DA7A'
-          : mode === 'dark'
-            ? '#D8D8D1'
-            : '#E9E9E3';
+          ? colors.success
+          : colors.soft;
+  const contentTextColor = hasHighlight ? colors.primaryText : colors.text;
 
   return (
     <Pressable
@@ -39,13 +46,13 @@ export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.
     >
       <View style={styles.topRow}>
         <StatusBadge status={task.status} />
-        <Pressable onPress={onDelete} style={styles.actionButton}>
-          <Text style={[styles.delete, { color: '#FFFFFF' }]}>×</Text>
+        <Pressable onPress={onDelete} style={[styles.actionButton, { backgroundColor: colors.elevated }]}>
+          <Text style={[styles.delete, { color: colors.text }]}>×</Text>
         </Pressable>
       </View>
 
-      <Text style={[styles.title, { color: '#111111' }]}>{task.title}</Text>
-      <Text style={[styles.description, { color: '#353535' }]} numberOfLines={2}>
+      <Text style={[styles.title, { color: contentTextColor }]}>{task.title}</Text>
+      <Text style={[styles.description, { color: contentTextColor }]} numberOfLines={2}>
         {task.description || 'Sem descrição'}
       </Text>
 
@@ -56,14 +63,14 @@ export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.
           ) : (
             <Text style={styles.iconEmoji}>{task.categoryIcon}</Text>
           )}
-          <Text style={[styles.infoText, { color: '#111111' }]}>{task.category}</Text>
+          <Text style={[styles.infoText, { color: contentTextColor }]}>{task.category}</Text>
         </View>
-        <Text style={[styles.infoText, { color: '#111111' }]}>Prioridade: {task.priority}</Text>
+        <Text style={[styles.infoText, { color: contentTextColor }]}>Prioridade: {task.priority}</Text>
       </View>
 
-      <View style={[styles.footerPill, { backgroundColor: colors.card }]}>
-        <Text style={[styles.dateText, { color: '#1D1D1D' }]}>Criada: {formatDate(task.createdAt)}</Text>
-        <Text style={[styles.dateText, { color: '#1D1D1D' }]}>Atualizada: {formatDate(task.updatedAt)}</Text>
+      <View style={[styles.footerPill, { backgroundColor: colors.elevated }]}>
+        <Text style={[styles.dateText, { color: colors.mutedText }]}>Criada: {formatDate(task.createdAt)}</Text>
+        <Text style={[styles.dateText, { color: colors.mutedText }]}>Atualizada: {formatDate(task.updatedAt)}</Text>
       </View>
     </Pressable>
   );
@@ -130,6 +137,5 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#1D1D1F',
   },
 });
