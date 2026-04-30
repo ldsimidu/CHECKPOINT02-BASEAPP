@@ -1,37 +1,30 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { CategoryIcon } from './CategoryIcon';
 import { Task } from '../types/task';
-import { formatDate } from '../utils/formatDate';
 import { useTheme } from '../hooks/useTheme';
 import { StatusBadge } from './StatusBadge';
+import { TaskDetail } from './TaskDetail';
 
 interface TaskCardProps {
   task: Task;
   onPress: () => void;
   onDelete: () => void;
+  compact?: boolean;
 }
 
-export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.Element {
+export function TaskCard({ task, onPress, onDelete, compact = false }: TaskCardProps): React.JSX.Element {
   const { colors } = useTheme();
-  const isImage = task.categoryIcon.startsWith('http');
-  const hasHighlight =
+  const hasHighlight = task.status === 'concluida' || task.priority === 'alta' || task.priority === 'media';
+  const accentColor =
     task.status === 'concluida'
-      ? true
-      : task.priority === 'alta'
-        ? true
-        : task.priority === 'media'
-          ? true
-          : false;
-  const cardColor =
-    task.status === 'concluida'
-      ? colors.danger
+      ? colors.success
       : task.priority === 'alta'
         ? colors.warning
         : task.priority === 'media'
-          ? colors.success
+          ? colors.primary
           : colors.soft;
-  const contentTextColor = hasHighlight ? colors.primaryText : colors.text;
 
   return (
     <Pressable
@@ -39,38 +32,23 @@ export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.
       style={({ pressed }) => [
         styles.card,
         {
-          backgroundColor: cardColor,
-          opacity: pressed ? 0.92 : 1,
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+          opacity: pressed ? 0.96 : 1,
         },
       ]}
     >
-      <View style={styles.topRow}>
-        <StatusBadge status={task.status} />
-        <Pressable onPress={onDelete} style={[styles.actionButton, { backgroundColor: colors.elevated }]}>
-          <Text style={[styles.delete, { color: colors.text }]}>×</Text>
-        </Pressable>
-      </View>
+      <View style={styles.row}>
+        <View style={styles.content}>
+          <View style={styles.topRow}>
+            <StatusBadge status={task.status} />
+            <Pressable onPress={onDelete} style={[styles.actionButton, { backgroundColor: colors.elevated }]}>
+              <Text style={[styles.delete, { color: colors.text }]}>×</Text>
+            </Pressable>
+          </View>
 
-      <Text style={[styles.title, { color: contentTextColor }]}>{task.title}</Text>
-      <Text style={[styles.description, { color: contentTextColor }]} numberOfLines={2}>
-        {task.description || 'Sem descrição'}
-      </Text>
-
-      <View style={styles.infoRow}>
-        <View style={styles.categoryRow}>
-          {isImage ? (
-            <Image source={{ uri: task.categoryIcon }} style={styles.iconImage} />
-          ) : (
-            <Text style={styles.iconEmoji}>{task.categoryIcon}</Text>
-          )}
-          <Text style={[styles.infoText, { color: contentTextColor }]}>{task.category}</Text>
+          <TaskDetail task={task} compact={compact} />
         </View>
-        <Text style={[styles.infoText, { color: contentTextColor }]}>Prioridade: {task.priority}</Text>
-      </View>
-
-      <View style={[styles.footerPill, { backgroundColor: colors.elevated }]}>
-        <Text style={[styles.dateText, { color: colors.mutedText }]}>Criada: {formatDate(task.createdAt)}</Text>
-        <Text style={[styles.dateText, { color: colors.mutedText }]}>Atualizada: {formatDate(task.updatedAt)}</Text>
       </View>
     </Pressable>
   );
@@ -79,8 +57,23 @@ export function TaskCard({ task, onPress, onDelete }: TaskCardProps): React.JSX.
 const styles = StyleSheet.create({
   card: {
     borderRadius: 24,
-    padding: 16,
+    padding: 0,
     gap: 8,
+    marginVertical: 6,
+    borderWidth: 1,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+  },
+  accent: {
+    width: 8,
+    borderTopLeftRadius: 24,
+    borderBottomLeftRadius: 24,
+  },
+  content: {
+    flex: 1,
+    padding: 14,
   },
   topRow: {
     flexDirection: 'row',
@@ -109,8 +102,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  iconEmoji: {
-    fontSize: 20,
+  iconContainer: {
+    width: 22,
+    height: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   iconImage: {
     width: 22,

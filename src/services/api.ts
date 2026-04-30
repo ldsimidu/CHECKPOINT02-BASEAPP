@@ -9,32 +9,16 @@ export interface CategoryOption {
 }
 
 const fallbackCategories: CategoryOption[] = [
-  { name: 'Trabalho', icon: '💼' },
-  { name: 'Estudos', icon: '📚' },
-  { name: 'Saúde', icon: '🏃' },
-  { name: 'Casa', icon: '🏠' },
-  { name: 'Pessoal', icon: '✨' },
+  { name: 'Algoritmos', icon: 'code-2' },
+  { name: 'Estruturas de Dados', icon: 'folder-kanban' },
+  { name: 'Banco de Dados', icon: 'database' },
+  { name: 'Mobile', icon: 'smartphone' },
+  { name: 'Arquitetura de Software', icon: 'circuit-board' },
+  { name: 'Projeto', icon: 'laptop-minimal-check' },
+  { name: 'Documentação', icon: 'file-code-2' },
+  { name: 'Estágio', icon: 'briefcase-business' },
+  { name: 'Revisão para Prova', icon: 'graduation-cap' },
 ];
-
-const emojiMap: Record<string, string> = {
-  beauty: '💄',
-  fragrances: '🌸',
-  furniture: '🛋️',
-  groceries: '🛒',
-  'home-decoration': '🏠',
-  kitchen: '🍳',
-  laptops: '💻',
-  mens: '👔',
-  motorcycle: '🏍️',
-  skincare: '🧴',
-  smartphones: '📱',
-  sports: '⚽',
-  sunglasses: '🕶️',
-  tops: '👕',
-  vehicle: '🚗',
-  watches: '⌚',
-  womens: '👗',
-};
 
 export async function fetchMotivationalQuote(): Promise<MotivationQuote> {
   const response = await fetch('https://dummyjson.com/quotes/random');
@@ -50,28 +34,5 @@ export async function fetchMotivationalQuote(): Promise<MotivationQuote> {
 }
 
 export async function fetchTaskCategories(): Promise<CategoryOption[]> {
-  try {
-    const response = await fetch('https://dummyjson.com/products/categories');
-    if (!response.ok) {
-      return fallbackCategories;
-    }
-
-    const data = (await response.json()) as Array<string | { slug: string; name: string }>;
-    const normalized = data.slice(0, 8).map((item) => {
-      const rawName = typeof item === 'string' ? item : item.name;
-      const slug = typeof item === 'string' ? item : item.slug;
-      const icon = Object.entries(emojiMap).find(([key]) =>
-        slug.toLowerCase().includes(key),
-      )?.[1];
-
-      return {
-        name: rawName,
-        icon: icon ?? '🗂️',
-      };
-    });
-
-    return normalized.length > 0 ? normalized : fallbackCategories;
-  } catch {
-    return fallbackCategories;
-  }
+  return fallbackCategories;
 }

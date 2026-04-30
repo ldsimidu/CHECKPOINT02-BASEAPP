@@ -4,6 +4,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CustomButton } from '../../components/CustomButton';
+import { CategoryIcon } from '../../components/CategoryIcon';
 import { CustomInput } from '../../components/CustomInput';
 import { Header } from '../../components/Header';
 import { useTasks } from '../../hooks/useTasks';
@@ -38,8 +39,8 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
   const [description, setDescription] = useState<string>(existingTask?.description ?? '');
   const [status, setStatus] = useState<TaskStatus>(existingTask?.status ?? 'pendente');
   const [priority, setPriority] = useState<TaskPriority>(existingTask?.priority ?? 'media');
-  const [category, setCategory] = useState<string>(existingTask?.category ?? 'Pessoal');
-  const [categoryIcon, setCategoryIcon] = useState<string>(existingTask?.categoryIcon ?? '🗂️');
+  const [category, setCategory] = useState<string>(existingTask?.category ?? 'Projeto Integrador');
+  const [categoryIcon, setCategoryIcon] = useState<string>(existingTask?.categoryIcon ?? 'laptop-minimal-check');
   const [titleError, setTitleError] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [categories, setCategories] = useState<CategoryOption[]>([]);
@@ -112,26 +113,27 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
       >
-        <Header />
+        <Header onBackPress={navigation.goBack} />
         <View style={styles.heroBlock}>
           <Text style={[styles.title, { color: colors.text }]}>{isEditing ? 'Editar tarefa' : 'Nova tarefa'}</Text>
-          <Text style={[styles.subtitle, { color: colors.mutedText }]}>
+          {/* <Text style={[styles.subtitle, { color: colors.mutedText }]}>
             {isEditing
               ? 'Atualize os detalhes para manter seu fluxo organizado.'
               : 'Preencha as informações para registrar sua próxima entrega.'}
-          </Text>
+          </Text> */}
         </View>
 
         <View style={[styles.formSection, { backgroundColor: colors.card }]}>
           <Text style={[styles.sectionTitle, { color: colors.text }]}>Informações principais</Text>
-          <CustomInput label="Título da tarefa" value={title} onChangeText={setTitle} error={titleError} placeholder="Ex.: Revisar checkpoint de mobile" />
+          <CustomInput label="Título da tarefa" value={title} onChangeText={setTitle} error={titleError}
+            placeholder="Ex.: Revisar checkpoint de mobile" />
           <CustomInput
             label="Descrição"
             value={description}
             onChangeText={setDescription}
             multiline
             numberOfLines={4}
-            placeholder="Detalhes importantes, entregáveis ou observações"
+            placeholder="Detalhes ou observações"
             textAlignVertical="top"
           />
         </View>
@@ -163,9 +165,12 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
                       },
                     ]}
                   >
-                    <Text style={{ color: selected ? colors.primaryText : colors.text, fontWeight: '700' }}>
-                      {item.icon} {item.name}
-                    </Text>
+                    <View style={styles.chipContent}>
+                      <CategoryIcon iconName={item.icon} color={selected ? colors.primaryText : colors.primary} size={16} />
+                      <Text style={{ color: selected ? colors.primaryText : colors.text, fontWeight: '700' }}>
+                        {item.name}
+                      </Text>
+                    </View>
                   </Pressable>
                 );
               })}
@@ -224,14 +229,20 @@ export function TaskFormScreen({ navigation, route }: Props): React.JSX.Element 
 
         <View style={[styles.summaryCard, { backgroundColor: colors.elevated, borderColor: colors.border }]}>
           <Text style={[styles.summaryTitle, { color: colors.mutedText }]}>Resumo</Text>
+          <View style={styles.summaryCategoryRow}>
+            <CategoryIcon iconName={categoryIcon} color={colors.primary} size={18} />
+            <Text style={[styles.summaryCategoryText, { color: colors.mutedText }]} numberOfLines={1}>
+              {category}
+            </Text>
+          </View>
           <Text style={[styles.summaryHeadline, { color: colors.text }]} numberOfLines={2}>
             {title || 'Título vazio'}
           </Text>
           <Text style={[styles.summaryDescription, { color: colors.mutedText }]} numberOfLines={3}>
             {description || 'Nenhuma descrição fornecida.'}
           </Text>
-          <Text style={[styles.summaryMeta, { color: colors.mutedText }]}> 
-            {categoryIcon} {category} • {statusLabels[status]} • Prioridade {priorityLabels[priority].toLowerCase()}
+          <Text style={[styles.summaryMeta, { color: colors.mutedText }]}>
+            {statusLabels[status]} • Prioridade {priorityLabels[priority].toLowerCase()}
           </Text>
         </View>
 
@@ -273,7 +284,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   sectionTitle: {
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: '800',
   },
   sectionHint: {
@@ -306,12 +317,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
+  chipContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   summaryCard: {
-    borderRadius: 20,
+    borderRadius: 24,
     borderWidth: 1,
     paddingVertical: 12,
     paddingHorizontal: 14,
     gap: 6,
+  },
+  summaryCategoryRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  summaryCategoryText: {
+    fontSize: 13,
+    fontWeight: '700',
   },
   summaryTitle: {
     fontSize: 12,

@@ -2,7 +2,7 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RouteProp, useRoute } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
+import { House, ClipboardList, Cog } from 'lucide-react-native';
 
 import { HomeScreen } from '../screens/home/HomeScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
@@ -41,16 +41,26 @@ export function TabRoutes(): React.JSX.Element {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.mutedText,
-        tabBarShowLabel: false,
+        // tabBarShowLabel: false,
         tabBarStyle: {
           backgroundColor: colors.card,
           borderTopColor: 'transparent',
-          height: 66,
-          borderRadius: 999,
-          marginHorizontal: 26,
-          marginBottom: 20,
+          borderRadius: 24,
+          marginHorizontal: 16,
+          marginBottom: 16,
+          height: 72,
+          paddingBottom: 10,
           paddingTop: 10,
+          paddingHorizontal: 12,
           position: 'absolute',
+          shadowColor: '#000',
+          shadowOpacity: 0.12,
+          shadowRadius: 16,
+          shadowOffset: {
+            width: 0,
+            height: 8,
+          },
+          elevation: 12,
         },
       }}
     >
@@ -59,7 +69,7 @@ export function TabRoutes(): React.JSX.Element {
         component={HomeStackRoutes}
         options={{
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'home' : 'home-outline'} size={20} color={color} />
+            <House color={color} size={22} />
           ),
         }}
       />
@@ -69,7 +79,7 @@ export function TabRoutes(): React.JSX.Element {
         options={{
           title: 'Tarefas',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'chatbubble-ellipses' : 'chatbubble-ellipses-outline'} size={20} color={color} />
+            <ClipboardList color={color} size={22} />
           ),
         }}
       />
@@ -79,7 +89,7 @@ export function TabRoutes(): React.JSX.Element {
         options={{
           title: 'Configurações',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'settings' : 'settings-outline'} size={20} color={color} />
+            <Cog color={color} size={22} />
           ),
         }}
       />

@@ -63,8 +63,8 @@ export function TaskProvider({ children }: { children: React.ReactNode }): React
         description: input.description.trim(),
         status: input.status,
         priority: input.priority,
-        category: input.category.trim() || 'Geral',
-        categoryIcon: input.categoryIcon.trim() || '🗂️',
+        category: input.category.trim() || 'Projeto Integrador',
+        categoryIcon: input.categoryIcon.trim() || 'laptop-minimal-check',
         createdAt: now,
         updatedAt: now,
       };
@@ -98,8 +98,8 @@ export function TaskProvider({ children }: { children: React.ReactNode }): React
               description: input.description.trim(),
               status: input.status,
               priority: input.priority,
-              category: input.category.trim() || 'Geral',
-              categoryIcon: input.categoryIcon.trim() || '🗂️',
+              category: input.category.trim() || 'Projeto Integrador',
+              categoryIcon: input.categoryIcon.trim() || 'laptop-minimal-check',
               updatedAt: new Date().toISOString(),
             }
           : task,

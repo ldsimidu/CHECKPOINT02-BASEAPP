@@ -25,7 +25,7 @@ const users: User[] = [
     username: 'user',
     password: '123',
     role: 'user',
-    name: 'Usuário Comum',
+    name: 'Usuário',
   },
 ];
 
