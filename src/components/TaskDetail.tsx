@@ -44,12 +44,10 @@ export function TaskDetail({ task, compact = false }: TaskDetailProps): React.JS
         <Text style={[styles.infoText, { color: colors.mutedText }]}>Prioridade: {task.priority}</Text>
       </View>
 
-      {!compact ? (
-        <View style={styles.footerPill}>
-          <Text style={[styles.dateText, { color: colors.mutedText }]}>Criada: {formatDate(task.createdAt)}</Text>
-          <Text style={[styles.dateText, { color: colors.mutedText }]}>Atualizada: {formatDate(task.updatedAt)}</Text>
-        </View>
-      ) : null}
+      <View style={[styles.footerPill, compact ? styles.footerPillCompact : null]}>
+        <Text style={[styles.dateText, { color: colors.mutedText }]}>Criada: {formatDate(task.createdAt)}</Text>
+        <Text style={[styles.dateText, { color: colors.mutedText }]}>Atualizada: {formatDate(task.updatedAt)}</Text>
+      </View>
     </View>
   );
 }
@@ -111,5 +109,9 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     marginTop: 6,
     alignSelf: 'flex-start',
+  },
+  footerPillCompact: {
+    marginTop: 2,
+    paddingVertical: 4,
   },
 });
